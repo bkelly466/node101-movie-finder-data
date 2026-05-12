@@ -30,11 +30,8 @@ app.get('/', async (req, res) => {
     const { i, t } = req.query;
     let omdbUrl = "";
     if (i) {
-        // Construct the URL using the IMDb ID
         omdbUrl = `http://www.omdbapi.com/?i=${i}&apikey=${apiKey}`;
         } else if (t) {
-        // Construct the URL using the Movie Title
-        // encodeURIComponent turns "Baby Driver" into "Baby%20Driver"
         omdbUrl = `http://www.omdbapi.com/?t=${encodeURIComponent(t)}&apikey=${apiKey}`;
     }
     if (omdbUrl) {
@@ -51,6 +48,4 @@ app.get('/', async (req, res) => {
     }
 });
 
-// When making calls to the OMDB API make sure to append the '&apikey=8730e0e' parameter
-// `http://www.omdbapi.com/?apikey=${apiKey}`
 module.exports = app;
